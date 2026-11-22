@@ -57,6 +57,7 @@ async function loadAbout() {
             preview.src =
                 API.assetUrl(aboutImage);
 
+            preview.hidden = false;
             preview.style.display = "block";
 
         }
@@ -97,6 +98,7 @@ async function uploadAboutImage() {
         preview.src =
             API.assetUrl(aboutImage);
 
+        preview.hidden = false;
         preview.style.display = "block";
 
     }

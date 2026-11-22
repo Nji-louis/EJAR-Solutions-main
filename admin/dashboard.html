@@ -1,251 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>EJAR Admin Dashboard</title>
-
-<link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-<link rel="stylesheet" href="../assets/css/admin.css">
-
-<style>
-
-body {
-    background: #f5f7fa;
-}
-
-.main {
-    margin-left: 270px;
-    padding: 30px;
-}
-
-.card {
-    border: none;
-    box-shadow: 0 3px 10px rgba(0,0,0,.1);
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EJAR Admin Dashboard</title>
+    <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <style>
+        .dashboard-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+        .dashboard-heading h1 { margin:0; color:#354458; font-size:22px; font-weight:600; }.dashboard-heading p { margin:4px 0 0; color:#728399; }
+        .dashboard-tools { display:flex; gap:8px; }.dashboard-tools .btn { border-radius:0; font-size:13px; }
+        .metric-card { min-height:136px; padding:22px; background:#fff; border:1px solid #dce5ef; box-shadow:0 2px 7px rgba(22,45,71,.08); }.metric-label { color:#728399; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }.metric-value { margin:11px 0 5px; color:#263746; font-size:30px; font-weight:600; line-height:1; }.metric-note { color:#6d839d; font-size:12px; }.metric-note i { color:#28a745; }.metric-icon { display:flex; align-items:center; justify-content:center; width:43px; height:43px; color:#fff; background:#354458; border-radius:50%; font-size:18px; }
+        .overview-card { height:100%; padding:21px; background:#fff; border:1px solid #dce5ef; box-shadow:0 2px 7px rgba(22,45,71,.08); }.panel-title { margin:0 0 18px; color:#354458; font-size:13px; font-weight:700; }.content-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }.content-shortcut { display:block; padding:16px; color:#354458; border:1px solid #dce5ef; text-decoration:none; transition:border-color .2s, box-shadow .2s; }.content-shortcut:hover { color:#354458; border-color:#5a83b5; box-shadow:0 3px 10px rgba(22,45,71,.1); }.content-shortcut i { display:block; margin-bottom:9px; color:#5a83b5; font-size:18px; }.content-shortcut strong,.content-shortcut small { display:block; }.content-shortcut small { margin-top:3px; color:#728399; font-size:11px; }
+        .message-card .card-header { display:flex; align-items:center; justify-content:space-between; }.message-card .card-header a { color:#506b8b; font-size:12px; text-decoration:none; }.status-badge { display:inline-block; padding:4px 9px; border-radius:0; color:#506b8b; background:#eaf1f9; font-size:11px; font-weight:600; text-transform:capitalize; }.status-badge.new, .status-badge.unread { color:#146c43; background:#d8f0e1; }
+        @media (max-width:575.98px) { .dashboard-heading { align-items:flex-start; gap:12px; flex-direction:column; }.dashboard-tools { width:100%; }.dashboard-tools .btn { flex:1; }.content-shortcuts { grid-template-columns:1fr; } }
+    </style>
 </head>
-
 <body>
-
-<div class="sidebar">
-
-<h3>EJAR ADMIN</h3>
-
-<a href="dashboard.html" class="active">
-
-<i class="fa fa-chart-line"></i>
-
-Dashboard
-
-</a>
-
-
-<a href="gallery.html">
-    <i class="fa fa-images"></i>
-    Gallery
-</a>
-
-<a href="messages.html">
-
-<i class="fa fa-envelope"></i>
-
-Messages
-
-</a>
-
-<a href="newsletter.html" >
-    <i class="bi bi-newspaper"></i>
-    Newsletter
-</a>
-
-<a href="counters.html">
-    <i class="fa fa-chart-bar"></i>
-    Homepage Counters
-</a>
-
-<a href="why_choose_us.html">
-    <i class="fa fa-star"></i>
-    Why Choose Us
-</a>
-
-<a href="partners.html">
-    <i class="fa fa-handshake"></i>
-    Partners
-</a>
-
-<a href="blogs.html">
-    <i class="fa fa-blog"></i>
-    Blogs
-</a>
-
-<a href="testimonials.html">
-    <i class="fa fa-comments"></i>
-    Testimonials
-</a>
-
-<a href="faqs.html">
-    <i class="fa fa-question-circle"></i>
-    FAQs
-</a>
-
-<a href="team.html"> 
-    <i class="fa fa-users"></i> 
-    Team 
-</a>
-
-<a href="users.html">
-    <i class="fa fa-users"></i>
-    Users
-</a>
-
-<a href="settings.html">
-
-<i class="fa fa-cog"></i>
-
-Settings
-
-</a>
-
-<a href="#" id="logoutBtn">
-    🚪 Logout
-</a>
-
-</div>
-
-
-
-
-
-
-<div class="main">
-
-<h2>
-
-Welcome,
-
-<span id="adminName"></span>
-
-</h2>
-
-<br>
-
-<div class="row">
-
-<div class="col-md-4">
-
-<div class="card">
-
-<div class="card-body">
-
-<h5>Total Messages</h5>
-
-<h2 id="totalMessages">0</h2>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="card">
-
-<div class="card-body">
-
-<h5>Total Users</h5>
-
-<h2 id="totalUsers">0</h2>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="card">
-
-<div class="card-body">
-
-<h5>New Messages</h5>
-
-<h2 id="newMessages">0</h2>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<br>
-
-<div class="card">
-
-<div class="card-header">
-
-Recent Messages
-
-</div>
-
-<div class="card-body">
-
-<table class="table">
-
-<thead>
-
-<tr>
-
-<th>Name</th>
-
-<th>Email</th>
-
-<th>Subject</th>
-
-<th>Status</th>
-
-</tr>
-
-</thead>
-
-<tbody id="recentMessages">
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-</div>
-
-<script src="../assets/components/sidebar.js"></script>
-<script src="../assets/components/navbar.js"></script>
-
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/api.js"></script>
-<script src="../assets/js/admin-guard.js"></script>
-<script src="../assets/js/dashboard.js"></script>
-
-<script src="../assets/js/logout.js"></script>
-<script src="../assets/js/role-ui.js"></script>
-
+    <div class="main">
+        <div class="dashboard-heading">
+            <div><h1>Dashboard</h1><p>Welcome back, <span id="dashboardAdminName">Admin</span>. Here is your site overview.</p></div>
+            <div class="dashboard-tools"><a class="btn btn-primary" href="messages.html"><i class="fa fa-envelope me-1"></i> Messages</a><a class="btn btn-outline-secondary" href="../index.html"><i class="fa fa-globe me-1"></i> View Site</a></div>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-4"><div class="metric-card d-flex justify-content-between"><div><div class="metric-label">Total Messages</div><div class="metric-value" id="totalMessages">0</div><div class="metric-note"><i class="fa fa-arrow-up"></i> Contact enquiries received</div></div><div class="metric-icon"><i class="fa fa-envelope"></i></div></div></div>
+            <div class="col-sm-6 col-xl-4"><div class="metric-card d-flex justify-content-between"><div><div class="metric-label">Total Users</div><div class="metric-value" id="totalUsers">0</div><div class="metric-note"><i class="fa fa-users"></i> CMS account holders</div></div><div class="metric-icon"><i class="fa fa-users"></i></div></div></div>
+            <div class="col-sm-6 col-xl-4"><div class="metric-card d-flex justify-content-between"><div><div class="metric-label">New Messages</div><div class="metric-value" id="newMessages">0</div><div class="metric-note"><i class="fa fa-clock-o"></i> Awaiting your review</div></div><div class="metric-icon"><i class="fa fa-bell"></i></div></div></div>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8"><div class="overview-card"><h2 class="panel-title">CONTENT MANAGEMENT</h2><div class="content-shortcuts"><a class="content-shortcut" href="hero.html"><i class="fa fa-desktop"></i><strong>Homepage hero</strong><small>Slides and calls to action</small></a><a class="content-shortcut" href="about.html"><i class="fa fa-info-circle"></i><strong>About section</strong><small>Company story and image</small></a><a class="content-shortcut" href="services.html"><i class="fa fa-briefcase"></i><strong>Services</strong><small>Public service catalogue</small></a><a class="content-shortcut" href="blogs.html"><i class="fa fa-pencil"></i><strong>Blog & news</strong><small>Insights and updates</small></a></div></div></div>
+            <div class="col-lg-4"><div class="overview-card"><h2 class="panel-title">QUICK ACTIONS</h2><div class="d-grid gap-2"><a class="btn btn-primary text-start" href="messages.html"><i class="fa fa-envelope me-2"></i>Review messages</a><a class="btn btn-outline-secondary text-start" href="blogs.html"><i class="fa fa-pencil me-2"></i>Manage blog posts</a><a class="btn btn-outline-secondary text-start" href="gallery.html"><i class="fa fa-picture-o me-2"></i>Update gallery</a><a class="btn btn-outline-secondary text-start" href="settings.html"><i class="fa fa-gear me-2"></i>Site settings</a></div></div></div>
+        </div>
+        <div class="card message-card"><div class="card-header"><span>RECENT MESSAGES</span><a href="messages.html">View all <i class="fa fa-arrow-right"></i></a></div><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th class="ps-4">Name</th><th>Email</th><th>Subject</th><th class="pe-4">Status</th></tr></thead><tbody id="recentMessages"></tbody></table></div></div></div>
+    </div>
+    <script src="../assets/components/sidebar.js"></script>
+    <script src="../assets/components/navbar.js"></script>
+    <script src="../assets/js/config.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/admin-guard.js"></script><script src="../assets/js/dashboard.js"></script><script src="../assets/js/logout.js"></script><script src="../assets/js/role-ui.js"></script>
 </body>
-
 </html>

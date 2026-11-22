@@ -4831,3 +4831,14 @@ button.orange-button:hover { background: #ffd77c; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   #whySection .card, #partnersSection .row a, #partnersSection .row img, .gallery-card img { transition: none; }
 }
+
+/* Why Choose Us dashboard images */
+.expertise-card img {
+    display: block;
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+

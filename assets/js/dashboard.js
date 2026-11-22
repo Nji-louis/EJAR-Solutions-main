@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const user = JSON.parse(localStorage.getItem("user"));
 
     if (user) {
-        document.getElementById("adminName").innerText = user.name;
+        const dashboardName = document.getElementById("dashboardAdminName");
+        if (dashboardName) dashboardName.innerText = user.name;
     }
 
     try {
@@ -30,23 +31,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         table.innerHTML = "";
 
         data.recentMessages.forEach(msg => {
-
-            table.innerHTML += `
-
-<tr>
-
-<td>${msg.name}</td>
-
-<td>${msg.email}</td>
-
-<td>${msg.subject}</td>
-
-<td>${msg.status}</td>
-
-</tr>
-
-`;
-
+            const row = document.createElement("tr");
+            const status = String(msg.status || "new").toLowerCase();
+            row.innerHTML = `
+                <td class="ps-4"></td>
+                <td></td>
+                <td></td>
+                <td class="pe-4"><span class="status-badge ${status}"></span></td>`;
+            const cells = row.querySelectorAll("td");
+            cells[0].textContent = msg.name || "—";
+            cells[1].textContent = msg.email || "—";
+            cells[2].textContent = msg.subject || "—";
+            cells[3].querySelector("span").textContent = msg.status || "New";
+            table.appendChild(row);
         });
 
     } catch (err) {

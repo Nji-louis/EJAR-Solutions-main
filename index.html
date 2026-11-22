@@ -244,7 +244,7 @@
           </div>
 
           <div class="col-12">
-            <div class="row g-4">
+            <div class="row g-4" id="homepageServiceCategories">
               <div class="col-lg-6">
                 <article class="service-item service-category-card">
                   <i class="fas fa-file-contract" aria-hidden="true"></i>
@@ -321,6 +321,10 @@
               </div>
             </section>
           </div>
+
+
+
+
 
           <div class="col-12">
             <section class="service-group" aria-labelledby="financial-services" hidden>
@@ -988,6 +992,7 @@
     <script src="assets/js/api.js"></script>
     <script src="assets/js/ejar.js"></script>
     <script src="assets/js/homepage-front.js"></script>
+    <script src="assets/js/homepage-service-categories.js"></script>
     <script src="assets/js/testimonials-home.js"></script>
     <script src="assets/js/faq-home.js"></script>
     <script src="assets/js/gallery-home.js"></script>
@@ -1036,8 +1041,10 @@
           }
         }
       };
+      window.swiperOptions = swiperOptions;
 
       var swiper = new Swiper("#heroSlider", swiperOptions);
+      window.swiper = swiper;
     </script>
   </body>
 </html>

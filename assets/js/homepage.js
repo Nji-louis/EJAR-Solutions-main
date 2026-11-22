@@ -136,6 +136,7 @@ async function uploadHeroImage() {
 
         preview.src = API.assetUrl(response.imageUrl);
 
+        preview.hidden = false;
         preview.style.display = "block";
 
     }
@@ -168,6 +169,7 @@ document.getElementById("heroPreview");
 
 preview.src="";
 
+preview.hidden = true;
 preview.style.display="none";
 
     new bootstrap.Modal(
@@ -216,15 +218,15 @@ if (hero.image) {
 
     preview.src = API.assetUrl(hero.image);
 
+    preview.hidden = false;
     preview.style.display = "block";
 
 } else {
 
+    preview.hidden = true;
     preview.style.display = "none";
 
 }
-
-preview.style.display = "block";
 
         document.getElementById("sort_order").value = hero.sort_order;
 
@@ -254,18 +256,6 @@ async function saveHero() {
 
         let image =
             document.getElementById("background_image").value;
-
-        // Keep old image when editing
-        if (editingHero !== null) {
-
-            const slides = await Api.get("/homepage/hero");
-            const hero = slides.find(s => s.id == editingHero);
-
-            if (hero) {
-                image = hero.image;
-            }
-
-        }
 
         const data = {
 

@@ -9,14 +9,65 @@
 // ========================================
 
 let editingServiceId = null;
+let editingServiceImage = "";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    loadServices();
+   loadServiceCategories();
+
+   // ========================================
+// LOAD SERVICE CATEGORIES
+// ========================================
+
+async function loadServiceCategories(selectedId = "") {
+
+    const select = document.getElementById("category_id");
+
+    if (!select) return;
+
+    try {
+
+        const categories = await Api.get("/service-categories");
+
+        select.innerHTML = '<option value="">Select a category</option>';
+
+        categories.forEach(category => {
+
+            const option = document.createElement("option");
+
+            option.value = category.id;
+
+            option.textContent =
+                category.name + (category.status === "inactive" ? " (Inactive)" : "");
+
+            select.appendChild(option);
+
+        });
+
+        if (selectedId) {
+            select.value = String(selectedId);
+        }
+
+    } catch (error) {
+
+        console.error("Unable to load service categories:", error);
+
+    }
+
+}
+
+loadServices();
 
     const form = document.getElementById("serviceForm");
 
     form.addEventListener("submit", saveService);
+
+    document.getElementById("addService")?.addEventListener("click", () => {
+        editingServiceId = null;
+        editingServiceImage = "";
+        form.reset();
+        document.getElementById("form-submit").innerText = "Save Service";
+    });
 
 });
 
@@ -32,9 +83,22 @@ async function loadServices() {
 
         const table = document.getElementById("servicesTable");
 
-        table.innerHTML = "";
+table.innerHTML = "";
 
-        services.forEach(service => {
+if (!Array.isArray(services) || services.length === 0) {
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="8" class="text-center text-muted py-4">
+                No services found. Click "Add Service" to create one.
+            </td>
+        </tr>
+    `;
+
+    return;
+}
+
+services.forEach(service => {
 
             table.innerHTML += `
             <tr>
@@ -43,6 +107,8 @@ async function loadServices() {
                 <td>${service.title}</td>
 
                 <td>${service.slug || ""}</td>
+
+                <td>${service.category_name || "Unassigned"}</td>
 
                 <td>
                     <img
@@ -100,7 +166,7 @@ async function saveService(e) {
 
     try {
 
-        let imageUrl = "";
+        let imageUrl = editingServiceImage;
 
         const imageFile = document.getElementById("image").files[0];
 
@@ -136,6 +202,10 @@ async function saveService(e) {
             icon:
                 document.getElementById("icon").value,
 
+                read_more_url: document.getElementById("read_more_url").value.trim(),
+
+                category_id: document.getElementById("category_id").value || null,
+
             image: imageUrl,
 
             status:
@@ -160,6 +230,7 @@ async function saveService(e) {
         document.getElementById("serviceForm").reset();
 
         editingServiceId = null;
+        editingServiceImage = "";
 
         document.getElementById("form-submit").innerText =
             "Save Service";
@@ -192,7 +263,14 @@ async function editService(id) {
 
         const service = await Api.get(`/services/${id}`);
 
-        editingServiceId = id;
+        
+
+        document.getElementById("serviceForm").reset();
+
+await loadServiceCategories(service.category_id);
+
+editingServiceId = id;
+editingServiceImage = service.image || "";
 
         document.getElementById("title").value = service.title;
 
@@ -206,6 +284,9 @@ async function editService(id) {
 
         document.getElementById("icon").value =
             service.icon || "";
+
+            document.getElementById("read_more_url").value =
+    service.read_more_url || "";
 
         document.getElementById("status").value =
             service.status || "active";
