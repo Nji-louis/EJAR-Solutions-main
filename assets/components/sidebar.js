@@ -13,6 +13,7 @@
                 ["why_choose_us.html", "fa-star", "Why Choose Us"],
                 ["services.html", "fa-briefcase", "Services"],
                 ["service-categories.html", "fa-folder-open", "Service Categories"],
+                ["service-groups.html", "fa-sitemap", "Service Groups"],
                 ["partners.html", "fa-handshake-o", "Partners"],
                 ["gallery.html", "fa-picture-o", "Gallery"],
                 ["blogs.html", "fa-pencil-square-o", "Blog"],

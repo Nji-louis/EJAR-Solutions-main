@@ -9,6 +9,7 @@
         "testimonials.html": "Testimonials",
         "faqs.html": "FAQs",
         "team.html": "Team",
+        "service-groups.html": "Service Groups",
         "messages.html": "Messages",
         "newsletter.html": "Newsletter",
         "users.html": "Users",

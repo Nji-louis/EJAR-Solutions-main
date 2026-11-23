@@ -4,9 +4,10 @@
 // ========================================
 
 let editingCategoryId = null;
+let serviceGroups = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadCategories();
+    loadServiceGroups().then(loadCategories);
 
     const form = document.getElementById("categoryForm");
 
@@ -16,12 +17,43 @@ document.addEventListener("DOMContentLoaded", () => {
         editingCategoryId = null;
         form.reset();
 
+        document.getElementById("category_group").value = "";
         document.getElementById("display_order").value = 0;
         document.getElementById("show_on_homepage").value = "1";
         document.getElementById("category_status").value = "active";
         document.getElementById("category-submit").innerText = "Save Category";
     });
 });
+
+// ========================================
+// LOAD MAIN SERVICE GROUPS
+// ========================================
+
+async function loadServiceGroups() {
+    const select = document.getElementById("category_group");
+
+    try {
+        serviceGroups = await Api.get("/service-groups");
+
+        if (!Array.isArray(serviceGroups)) {
+            serviceGroups = [];
+        }
+
+        select.innerHTML = '<option value="">Select Main Service Group</option>';
+
+        serviceGroups.forEach(group => {
+            select.innerHTML += `
+                <option value="${group.id}">
+                    ${escapeCategoryHTML(group.name)}
+                </option>
+            `;
+        });
+
+    } catch (error) {
+        console.error("Load service groups error:", error);
+        select.innerHTML = '<option value="">Unable to load groups</option>';
+    }
+}
 
 // ========================================
 // LOAD CATEGORIES
@@ -38,7 +70,7 @@ async function loadCategories() {
         if (!Array.isArray(categories) || categories.length === 0) {
             table.innerHTML = `
                 <tr>
-                    <td colspan="7" class="text-center text-muted py-4">
+                    <td colspan="8" class="text-center text-muted py-4">
                         No categories found. Click "Add Category" to create one.
                     </td>
                 </tr>
@@ -54,6 +86,10 @@ async function loadCategories() {
                     <td>${escapeCategoryHTML(category.name)}</td>
 
                     <td>${escapeCategoryHTML(category.slug || "")}</td>
+
+                    <td>${escapeCategoryHTML(
+                        serviceGroups.find(group => Number(group.id) === Number(category.group_id))?.name || "Not assigned"
+                    )}</td>
 
                     <td>${category.display_order ?? 0}</td>
 
@@ -111,7 +147,7 @@ async function loadCategories() {
 
         document.getElementById("categoriesTable").innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-danger py-4">
+                <td colspan="8" class="text-center text-danger py-4">
                     Unable to load service categories.
                 </td>
             </tr>
@@ -135,6 +171,8 @@ async function saveCategory(e) {
                 .toLowerCase(),
 
             description: document.getElementById("category_description").value.trim(),
+
+            group_id: Number(document.getElementById("category_group").value) || null,
 
             display_order: Number(document.getElementById("display_order").value) || 0,
 
@@ -195,6 +233,9 @@ async function editCategory(id) {
 
         document.getElementById("category_description").value =
             category.description || "";
+
+        document.getElementById("category_group").value =
+            category.group_id || "";
 
         document.getElementById("display_order").value =
             category.display_order ?? 0;

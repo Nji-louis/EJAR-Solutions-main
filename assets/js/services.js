@@ -29,7 +29,10 @@ async function loadServiceCategories(selectedId = "") {
             option.value = category.id;
 
             option.textContent =
-                category.name + (category.status === "inactive" ? " (Inactive)" : "");
+                (category.group_name || "Unassigned Group") +
+                " → " +
+                category.name +
+                (category.status === "inactive" ? " (Inactive)" : "");
 
             select.appendChild(option);
 
@@ -118,6 +121,8 @@ services.forEach(service => {
                 <td>${service.slug || ""}</td>
 
                 <td>${service.category_name || "Unassigned"}</td>
+
+                <td>${service.group_name || "Not assigned"}</td>
 
                 <td>
                     <img

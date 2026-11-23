@@ -68,6 +68,7 @@
                                     <th>ID</th>
                                     <th>Category Name</th>
                                     <th>Slug</th>
+                                    <th>Main Service Group</th>
                                     <th>Display Order</th>
                                     <th>Homepage</th>
                                     <th>Status</th>
@@ -78,7 +79,7 @@
                             <tbody id="categoriesTable">
 
                                 <tr>
-                                    <td colspan="7" class="text-center">
+                                    <td colspan="8" class="text-center">
                                         Loading categories...
                                     </td>
                                 </tr>
@@ -157,6 +158,13 @@
                             rows="4"
                             placeholder="Describe the services included in this category.">
                         </textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Main Service Group</label>
+                        <select id="category_group" class="form-select" required>
+                            <option value="">Loading service groups...</option>
+                        </select>
                     </div>
 
                     <div class="mb-3">

@@ -4842,3 +4842,14 @@ button.orange-button:hover { background: #ffd77c; }
     margin-top: 18px;
 }
 
+
+/* Database-driven service card images */
+.enterprise-card .service-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
