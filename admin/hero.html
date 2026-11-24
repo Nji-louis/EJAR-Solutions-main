@@ -1,0 +1,453 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Homepage Hero Slider | EJAR Admin</title>
+
+    <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #0b3d2e;
+            padding: 20px;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #146c43;
+        }
+
+        .main {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+        .section-card {
+            margin-bottom: 25px;
+        }
+
+        #heroPreview {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
+    
+        .sidebar .menu-heading {
+            color: #b8d8ca;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 16px 10px 8px;
+            margin-top: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+    <h3>EJAR ADMIN</h3>
+
+    <a href="dashboard.html">
+        <i class="fa fa-chart-line"></i> Dashboard
+    </a>
+
+    <div class="menu-heading">WEBSITE CONTENT</div>
+
+    <a href="hero.html" class="active">
+        <i class="fa fa-desktop"></i> Homepage Hero
+    </a>
+
+    <a href="counters.html">
+        <i class="fa fa-chart-bar"></i> Homepage Counters
+    </a>
+
+    <a href="why_choose_us.html">
+        <i class="fa fa-star"></i> Why Choose Us
+    </a>
+
+    <a href="partners.html">
+        <i class="fa fa-handshake"></i> Partners
+    </a>
+
+    <a href="about.html" class="">
+        <i class="fa fa-building"></i> Homepage About
+    </a>
+
+    <a href="gallery.html">
+        <i class="fa fa-images"></i> Gallery
+    </a>
+
+    <a href="blogs.html">
+        <i class="fa fa-blog"></i> Blog
+    </a>
+
+    <a href="testimonials.html">
+        <i class="fa fa-comments"></i> Testimonials
+    </a>
+
+    <a href="faqs.html">
+        <i class="fa fa-question-circle"></i> FAQs
+    </a>
+
+    <div class="menu-heading">COMMUNICATION</div>
+
+    <a href="messages.html">
+        <i class="fa fa-envelope"></i> Messages
+    </a>
+
+    <div class="menu-heading">ADMINISTRATION</div>
+
+    <a href="users.html">
+        <i class="fa fa-users"></i> Users
+    </a>
+
+    <a href="settings.html">
+        <i class="fa fa-cog"></i> Settings
+    </a>
+
+    <a href="#" id="logoutBtn">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <div>
+                <h2>Homepage Hero Slider</h2>
+                <p class="text-muted mb-0">
+                    Manage the slides displayed on your homepage.
+                </p>
+            </div>
+
+            <button class="btn btn-success mt-2" id="addHero" type="button">
+                <i class="fa fa-plus"></i> Add New Slide
+            </button>
+        </div>
+
+
+        <!-- HERO SLIDES TABLE -->
+        <div class="card shadow-sm section-card">
+
+            <div class="card-header">
+                <strong>
+                    <i class="fa fa-images"></i> Hero Slides
+                </strong>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Display Order</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="heroTable">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    Loading hero slides...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ADD / EDIT HERO MODAL -->
+    <div class="modal fade" id="heroModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Manage Hero Slide</h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+
+                <div class="modal-body">
+
+                    <form id="heroForm">
+
+                        <!-- TITLE -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">
+                                Slide Title *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                class="form-control"
+                                placeholder="Enter slide title"
+                                required>
+                        </div>
+
+
+                        <!-- SUBTITLE -->
+                        <div class="mb-3">
+                            <label for="subtitle" class="form-label">
+                                Subtitle / Eyebrow
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subtitle"
+                                class="form-control"
+                                placeholder="Enter subtitle">
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="description"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Enter slide description"></textarea>
+                        </div>
+
+
+                        <!-- BACKGROUND IMAGE -->
+                        <div class="mb-3">
+                            <label for="heroImage" class="form-label">
+                                Background Image
+                            </label>
+
+                            <input
+                                type="file"
+                                id="heroImage"
+                                class="form-control"
+                                accept="image/*">
+
+                            <input
+                                type="hidden"
+                                id="background_image">
+
+                            <small class="text-muted">
+                                Choose an image for this hero slide.
+                            </small>
+
+                            <img
+                                id="heroPreview"
+                                src=""
+                                alt="Hero image preview"
+                                hidden>
+                        </div>
+
+
+                        <hr>
+
+                        <h6 class="mb-3">First Button</h6>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label for="button1_text" class="form-label">
+                                    Button Text
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="button1_text"
+                                    class="form-control"
+                                    placeholder="e.g. Request a Quote">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="button1_url" class="form-label">
+                                    Button URL
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="button1_url"
+                                    class="form-control"
+                                    placeholder="e.g. request-quote.html">
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+                        <h6 class="mb-3">Second Button</h6>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label for="button2_text" class="form-label">
+                                    Button Text
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="button2_text"
+                                    class="form-control"
+                                    placeholder="e.g. Learn More">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="button2_url" class="form-label">
+                                    Button URL
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="button2_url"
+                                    class="form-control"
+                                    placeholder="e.g. about.html">
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+                        <!-- DISPLAY ORDER -->
+                        <div class="mb-3">
+                            <label for="sort_order" class="form-label">
+                                Display Order
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sort_order"
+                                class="form-control"
+                                value="0"
+                                min="0">
+                        </div>
+
+
+                        <!-- STATUS -->
+                        <div class="mb-3">
+                            <label for="status" class="form-label">
+                                Slide Status
+                            </label>
+
+                            <select id="status" class="form-select">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-success"
+                        id="saveHero">
+                        <i class="fa fa-save"></i> Save Slide
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="../vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="../assets/components/sidebar.js"></script>
+    <script src="../assets/components/navbar.js"></script>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/admin-guard.js"></script>
+
+    <script src="../assets/js/homepage.js"></script>
+
+    <script src="../assets/js/logout.js"></script>
+    <script src="../assets/js/role-ui.js"></script>
+
+</body>
+</html>
+```
