@@ -1,78 +1,76 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     loadHomepageServiceCategories();
 });
 
 async function loadHomepageServiceCategories() {
-    const container = document.getElementById("homepageServiceCategories");
+    const categoriesContainer = document.getElementById("homepageServiceCategories");
+    const groupsContainer = document.getElementById("homepageServiceGroups");
 
-    if (!container) return;
+    if (!categoriesContainer || !groupsContainer) return;
+
+    const escapeHTML = (value) => {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    };
+
+    const safeIcon = (icon) => {
+        const value = String(icon || "").trim();
+
+        if (
+            value &&
+            value.split(/\s+/).every(part => /^[a-zA-Z0-9_-]+$/.test(part))
+        ) {
+            return value;
+        }
+
+        return "fas fa-briefcase";
+    };
 
     try {
-        const [categories, services] = await Promise.all([
+        const [groups, categories, services] = await Promise.all([
+            Api.publicGet("/service-groups/public"),
             Api.publicGet("/service-categories/public"),
             Api.publicGet("/services/public")
         ]);
 
-        if (!Array.isArray(categories) || !Array.isArray(services)) {
-            throw new Error("Invalid service data received.");
+        if (
+            !Array.isArray(groups) ||
+            !Array.isArray(categories) ||
+            !Array.isArray(services)
+        ) {
+            throw new Error("Invalid homepage service data received.");
         }
 
-        if (categories.length === 0) return;
-
-        const existingCards = Array.from(
-            container.querySelectorAll(".service-category-card")
+        // Keep only services belonging to homepage-visible categories.
+        const visibleCategoryIds = new Set(
+            categories.map(category => Number(category.id))
         );
 
-        const iconMap = {
-            "business-compliance": "fas fa-file-contract",
-            "financial-management": "fas fa-chart-column",
-            "business-growth": "fas fa-chart-line",
-            "capacity-building": "fas fa-chalkboard-teacher"
-        };
+        const visibleServices = services.filter(service =>
+            visibleCategoryIds.has(Number(service.category_id))
+        );
 
-        const escapeHTML = (value) => {
-            return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            })[character]);
-        };
-
-        const safeLink = (url) => {
-            const value = String(url || "").trim();
-
-            if (
-                !value ||
-                /^(javascript|data|vbscript):/i.test(value) ||
-                value.startsWith("//")
-            ) {
-                return "our-services.html";
-            }
-
-            return escapeHTML(value);
-        };
-
-        const cardsHTML = categories.map((category, index) => {
-            const categoryServices = services.filter(
-                service =>
-                    Number(service.category_id) === Number(category.id)
+        const renderCategory = (category) => {
+            const categoryServices = visibleServices.filter(service =>
+                Number(service.category_id) === Number(category.id)
             );
 
-            const existingIcon = existingCards[index]?.querySelector("article > i");
-            const iconClass =
-                iconMap[category.slug] ||
-                existingIcon?.className ||
-                "fas fa-briefcase";
+            const categoryIcon = safeIcon(categoryServices[0]?.icon);
 
             const serviceLinks = categoryServices.map(service => {
-                const link = safeLink(service.read_more_url);
+                const serviceUrl = service.slug
+                    ? `service-detail.html?slug=${encodeURIComponent(service.slug)}`
+                    : "our-services.html";
 
                 return `
                     <li>
-                        <a href="${link}">
+                        <a href="${escapeHTML(serviceUrl)}">
+                            <i class="${escapeHTML(safeIcon(service.icon))}" aria-hidden="true"></i>
                             ${escapeHTML(service.title)}
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
@@ -83,8 +81,11 @@ async function loadHomepageServiceCategories() {
             return `
                 <div class="col-lg-6">
                     <article class="service-item service-category-card">
-                        <i class="${escapeHTML(iconClass)}" aria-hidden="true"></i>
+                        <i class="${escapeHTML(categoryIcon)}" aria-hidden="true"></i>
                         <h3>${escapeHTML(category.name)}</h3>
+                        ${category.description ? `
+                            <p>${escapeHTML(category.description)}</p>
+                        ` : ""}
                         <ul class="service-subservices">
                             ${serviceLinks || `
                                 <li>
@@ -98,12 +99,91 @@ async function loadHomepageServiceCategories() {
                     </article>
                 </div>
             `;
+        };
+
+        // Render categories under their respective active service groups.
+        const groupedCategoryIds = new Set();
+
+        const groupedHTML = groups.map(group => {
+            const groupCategories = categories.filter(category =>
+                Number(category.group_id) === Number(group.id)
+            );
+
+            if (groupCategories.length === 0) return "";
+
+            groupCategories.forEach(category => {
+                groupedCategoryIds.add(Number(category.id));
+            });
+
+            return `
+                <div class="col-12">
+                    <section class="service-group">
+                        <div class="service-group-heading">
+                            <h3>${escapeHTML(group.name)}</h3>
+                            ${group.description ? `
+                                <p>${escapeHTML(group.description)}</p>
+                            ` : ""}
+                        </div>
+                        <div class="row g-4">
+                            ${groupCategories.map(renderCategory).join("")}
+                        </div>
+                    </section>
+                </div>
+            `;
         }).join("");
 
-        container.innerHTML = cardsHTML;
+        // Categories without a group are still displayed.
+        const ungroupedCategories = categories.filter(category =>
+            !groupedCategoryIds.has(Number(category.id))
+        );
+
+        const ungroupedHTML = ungroupedCategories.length
+            ? `
+                <div class="col-12">
+                    <div class="row g-4">
+                        ${ungroupedCategories.map(renderCategory).join("")}
+                    </div>
+                </div>
+            `
+            : "";
+
+        categoriesContainer.innerHTML = groupedHTML + ungroupedHTML;
+
+        // Display active groups that do not yet have homepage-visible categories.
+        const groupsWithoutCategories = groups.filter(group =>
+            !categories.some(category =>
+                Number(category.group_id) === Number(group.id)
+            )
+        );
+
+        groupsContainer.innerHTML = groupsWithoutCategories.map(group => {
+            const groupUrl = group.slug
+                ? `our-services.html#service-group-${encodeURIComponent(group.slug)}`
+                : "our-services.html";
+
+            return `
+                <div class="col-lg-6 mb-4">
+                    <article class="service-item">
+                        <h3>${escapeHTML(group.name)}</h3>
+                        ${group.description ? `
+                            <p>${escapeHTML(group.description)}</p>
+                        ` : ""}
+                        <a href="${escapeHTML(groupUrl)}">
+                            Explore this division
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+            `;
+        }).join("");
 
     } catch (error) {
-        console.error("Homepage service categories could not be loaded:", error);
-        // Keep the original HTML cards as a fallback.
+        categoriesContainer.innerHTML = "";
+        groupsContainer.innerHTML = "";
+
+        console.error(
+            "Homepage service groups and categories could not be loaded:",
+            error
+        );
     }
 }

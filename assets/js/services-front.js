@@ -46,11 +46,11 @@ async function loadServices() {
                 Number(service.group_id) === Number(group.id)
             );
 
-            if (!groupServices.length) return;
+            // Show every active group, even when it has no services yet.
 
             output += `
                 <div class="col-lg-12">
-                    <h3 class="service-group-title">${escapeHTML(group.name)}</h3>
+                    <h3 id="service-group-${escapeHTML(group.slug)}" class="service-group-title">${escapeHTML(group.name)}</h3>
                     ${group.description ? `<p>${escapeHTML(group.description)}</p>` : ""}
                 </div>
             `;
@@ -99,11 +99,13 @@ async function loadServices() {
                            </ul>`
                         : `<p>${escapeHTML(service.short_description || "")}</p>`;
 
-                    const url = String(service.read_more_url || "").trim();
+                    const url = service.slug
+                        ? "service-detail.html?slug=" + encodeURIComponent(service.slug)
+                        : "";
 
-                    const readMoreHTML = url && !/^\s*javascript:/i.test(url)
+                    const readMoreHTML = url
                         ? `<div class="green-button mt-3">
-                               <a href="${escapeHTML(url)}">Read More</a>
+                               <a href="${url}">Read More</a>
                            </div>`
                         : "";
 
@@ -128,6 +130,8 @@ async function loadServices() {
             ? output
             : '<p class="text-center">Our services are currently being updated. Please contact EJAR GROUP SARL.</p>';
 
+        renderDivisionLinks(groups);
+
         console.log("Services loaded from database:", serviceNumber);
 
     } catch (error) {
@@ -139,4 +143,21 @@ async function loadServices() {
             </p>
         `;
     }
+}
+
+
+function renderDivisionLinks(groups) {
+    const container = document.getElementById("division-links");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    groups.filter(group =>
+        ["perfect-cleaners", "swift-moves"].includes(String(group.slug))
+    ).forEach(group => {
+        const link = document.createElement("a");
+        link.href = "our-services.html#service-group-" + encodeURIComponent(group.slug);
+        link.textContent = group.name;
+        container.appendChild(link);
+    });
 }
