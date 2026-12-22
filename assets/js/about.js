@@ -114,7 +114,7 @@ async function loadPillars() {
         table.innerHTML = "";
 
         if (!Array.isArray(aboutPillars) || aboutPillars.length === 0) {
-            table.innerHTML = `
+             table.innerHTML = `
                 <tr>
                     <td colspan="5" class="text-center">
                         No About pillars found.

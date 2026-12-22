@@ -1,6 +1,90 @@
 (function () {
   "use strict";
 
+  /* A shared, presentation-only service bar.  Keeping it here means every
+     public page that already loads ejar.js receives the same site shell,
+     without changing any page API, form, or database code. */
+  function addServiceBar() {
+    var header = document.querySelector("header.header-area");
+    if (!header || document.querySelector(".ejar-service-bar")) return;
+    var script = document.currentScript || document.querySelector('script[src*="assets/js/ejar.js"]');
+    var source = script && script.getAttribute("src");
+    /* Public detail pages live one directory below the root. Resolve the
+       existing quote route from this script's own path instead of assuming
+       every page is at the root. */
+    var rootPath = source ? source.replace(/assets\/js\/ejar\.js(?:\?.*)?$/, "") : "";
+
+    var bar = document.createElement("aside");
+    bar.className = "ejar-service-bar";
+    bar.setAttribute("aria-label", "EJAR contact information");
+    bar.innerHTML =
+      '<div class="container ejar-service-bar__inner">' +
+        '<span><i class="fas fa-clock" aria-hidden="true"></i> Mon–Sat: 8:00 AM–6:00 PM</span>' +
+        '<a href="mailto:ejar7070@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ejar7070@gmail.com</a>' +
+        '<a class="ejar-service-bar__call" href="' + rootPath + 'request-quote.html"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a service</a>' +
+      '</div>';
+    document.body.insertBefore(bar, header);
+    document.documentElement.classList.add("has-ejar-service-bar");
+  }
+
+  /* Add a text lock-up beside the existing logo.  It is generated here so
+     every public page keeps its existing markup, routes and page content. */
+  function addBrandLockup() {
+    var logo = document.querySelector(".brand-logo");
+    if (!logo || logo.querySelector(".brand-lockup")) return;
+    var lockup = document.createElement("span");
+    lockup.className = "brand-lockup";
+    lockup.innerHTML = "<strong>EJAR GROUP</strong><small>Business solutions &amp; services</small>";
+    logo.appendChild(lockup);
+  }
+
+  function loadReferenceStyles() {
+    if (document.querySelector('link[data-ejar-reference-styles]')) return;
+    var script = document.currentScript || document.querySelector('script[src*="assets/js/ejar.js"]');
+    var source = script && script.getAttribute("src");
+    var href = source ? source.replace(/assets\/js\/ejar\.js(?:\?.*)?$/, "assets/css/ejar-reference.css") : "assets/css/ejar-reference.css";
+    var stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = href;
+    stylesheet.setAttribute("data-ejar-reference-styles", "");
+    document.head.appendChild(stylesheet);
+  }
+
+  /* Turn the existing Services link into an accessible menu on every public
+     page. Links are built relative to the page already being viewed, so this
+     does not alter any routes or require a backend change. */
+  function addServicesMenu() {
+    var menuLink = Array.prototype.slice.call(document.querySelectorAll(".main-nav .nav > li > a"))
+      .find(function (link) { return /our-services\.html$/.test(link.getAttribute("href") || ""); });
+    if (!menuLink || menuLink.parentElement.classList.contains("services-menu")) return;
+
+    var base = (menuLink.getAttribute("href") || "our-services.html").replace(/our-services\.html$/, "");
+    var parent = menuLink.parentElement;
+    parent.classList.add("services-menu");
+    menuLink.setAttribute("aria-haspopup", "true");
+    menuLink.setAttribute("aria-expanded", "false");
+    menuLink.insertAdjacentHTML("beforeend", ' <i class="fa fa-angle-down" aria-hidden="true"></i>');
+    parent.insertAdjacentHTML("beforeend",
+      '<div class="services-dropdown" role="menu" aria-label="EJAR services">' +
+        '<a role="menuitem" href="' + base + 'our-services.html"><i class="fa fa-th-large" aria-hidden="true"></i> All services</a>' +
+        '<a role="menuitem" href="' + base + 'services/business-consulting.html">Business consulting</a>' +
+        '<a role="menuitem" href="' + base + 'services/tax-consulting.html">Tax consulting</a>' +
+        '<a role="menuitem" href="' + base + 'services/payroll-management.html">Payroll management</a>' +
+        '<a role="menuitem" href="' + base + 'services/company-registration.html">Company registration</a>' +
+        '<a role="menuitem" href="' + base + 'services/bookkeeping.html">Bookkeeping</a>' +
+        '<a role="menuitem" href="' + base + 'services/training-mentorship.html">Training &amp; mentorship</a>' +
+        '<a role="menuitem" href="' + base + 'perfect-cleaners.html">Perfect Cleaners</a>' +
+        '<a role="menuitem" href="' + base + 'swift-moves.html">Swift Moves</a>' +
+      '</div>');
+
+    menuLink.addEventListener("click", function (event) {
+      if (window.matchMedia("(min-width: 1200px)").matches) return;
+      event.preventDefault();
+      var open = parent.classList.toggle("is-open");
+      menuLink.setAttribute("aria-expanded", String(open));
+    });
+  }
+
   function showMessage(form, type, text) {
     var message = form.querySelector(".form-message");
     if (!message) {
@@ -361,6 +445,10 @@ if (form.classList.contains("newsletter-form")) {
   function prepareDocument() { prepareNode(document.body); }
 
   document.addEventListener("DOMContentLoaded", function () {
+    loadReferenceStyles();
+    addServiceBar();
+    addBrandLockup();
+    addServicesMenu();
     prepareDocument();
 
     if ("MutationObserver" in window) {

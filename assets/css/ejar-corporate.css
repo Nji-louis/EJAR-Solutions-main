@@ -1,0 +1,483 @@
+/* EJAR GROUP SARL — Corporate homepage visual layer
+   Presentation only. Existing markup, forms and API scripts remain unchanged. */
+
+:root {
+  --ejar-corporate-navy: #10263f;
+  --ejar-corporate-blue: #174d78;
+  --ejar-corporate-gold: #d6a84f;
+  --ejar-corporate-ink: #26384a;
+  --ejar-corporate-muted: #68798a;
+  --ejar-corporate-paper: #f5f7fa;
+  --ejar-corporate-border: #e2e8ef;
+  --ejar-corporate-radius: 16px;
+  --ejar-corporate-shadow: 0 18px 48px rgba(16, 38, 63, .09);
+}
+
+/* Header */
+body:has(#heroSlider) .header-area {
+  height: 94px;
+  background: #0c4038;
+  background-image: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(14px);
+}
+
+body:has(#heroSlider) .header-area .main-nav {
+  min-height: 94px;
+}
+
+body:has(#heroSlider) .header-area .main-nav .logo {
+  line-height: 94px;
+}
+
+body:has(#heroSlider) .header-area .main-nav .logo img {
+  max-height: 68px;
+  width: auto;
+  object-fit: contain;
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav {
+  margin-top: 27px;
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav li {
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav li a {
+  color: rgba(255, 255, 255, .88);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .15px;
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav li:hover a,
+body:has(#heroSlider) .header-area .main-nav .nav li a.active {
+  color: var(--ejar-corporate-gold);
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav li:last-child a {
+  background: var(--ejar-corporate-gold);
+  color: var(--ejar-corporate-navy);
+  border-radius: 7px;
+  font-weight: 800;
+  padding: 10px 17px !important;
+}
+
+body:has(#heroSlider) .header-area .main-nav .nav li:last-child a:hover {
+  background: #edc875;
+  color: var(--ejar-corporate-navy);
+}
+
+/* Hero */
+body:has(#heroSlider) #heroSlider,
+body:has(#heroSlider) .swiper-container {
+  min-height: 680px;
+}
+
+body:has(#heroSlider) .slide-inner.ejar-slide {
+  padding-top: 175px;
+  padding-bottom: 95px;
+}
+
+body:has(#heroSlider) .slide-inner.ejar-slide::before {
+  background: linear-gradient(
+    100deg,
+    rgba(9, 27, 46, .94) 0%,
+    rgba(13, 43, 68, .82) 54%,
+    rgba(13, 43, 68, .28) 100%
+  );
+}
+
+body:has(#heroSlider) .slide-inner .header-text h1,
+body:has(#heroSlider) .slide-inner .header-text h2 {
+  max-width: 790px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+body:has(#heroSlider) .slide-inner .header-text p {
+  max-width: 650px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+body:has(#heroSlider) .slide-inner .header-text .div-dec {
+  background: var(--ejar-corporate-gold);
+}
+
+/* Shared section presentation */
+body:has(#heroSlider) main > section {
+  position: relative;
+}
+
+body:has(#heroSlider) .section-heading h6 {
+  color: var(--ejar-corporate-blue);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+body:has(#heroSlider) .section-heading h2 {
+  color: var(--ejar-corporate-navy);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+body:has(#heroSlider) .section-heading p {
+  color: var(--ejar-corporate-muted);
+  line-height: 1.8;
+}
+
+body:has(#heroSlider) .page-shell {
+  padding-top: 92px;
+  padding-bottom: 92px;
+}
+
+body:has(#heroSlider) .page-shell.soft,
+body:has(#heroSlider) .gallery-preview,
+body:has(#heroSlider) .faq-preview {
+  background: var(--ejar-corporate-paper);
+}
+
+/* Cards and content panels */
+body:has(#heroSlider) .expertise-card,
+body:has(#heroSlider) .intro-panel,
+body:has(#heroSlider) .google-map-card,
+body:has(#heroSlider) .quote-form,
+body:has(#heroSlider) .compact-contact-form {
+  border: 1px solid var(--ejar-corporate-border);
+  border-radius: var(--ejar-corporate-radius);
+  box-shadow: var(--ejar-corporate-shadow);
+}
+
+body:has(#heroSlider) .expertise-card {
+  height: 100%;
+  padding: 30px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body:has(#heroSlider) .expertise-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 48px rgba(16, 38, 63, .14);
+}
+
+body:has(#heroSlider) .expertise-card i {
+  color: var(--ejar-corporate-blue);
+}
+
+body:has(#heroSlider) .expertise-card h3 {
+  color: var(--ejar-corporate-navy);
+  font-weight: 800;
+}
+
+body:has(#heroSlider) .expertise-card p {
+  color: var(--ejar-corporate-muted);
+  line-height: 1.75;
+}
+
+/* Inquiry area */
+body:has(#heroSlider) .inquiry-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: #fff;
+}
+
+body:has(#heroSlider) .inquiry-section .left-image img {
+  border-radius: var(--ejar-corporate-radius);
+  box-shadow: var(--ejar-corporate-shadow);
+}
+
+body:has(#heroSlider) .inquiry-section fieldset input,
+body:has(#heroSlider) .inquiry-section fieldset select,
+body:has(#heroSlider) .compact-contact-form input,
+body:has(#heroSlider) .compact-contact-form select,
+body:has(#heroSlider) .compact-contact-form textarea {
+  min-height: 50px;
+  border: 1px solid var(--ejar-corporate-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ejar-corporate-ink);
+  padding: 12px 15px;
+}
+
+body:has(#heroSlider) .compact-contact-form textarea {
+  min-height: 135px;
+}
+
+body:has(#heroSlider) input:focus,
+body:has(#heroSlider) select:focus,
+body:has(#heroSlider) textarea:focus {
+  outline: none;
+  border-color: var(--ejar-corporate-blue);
+  box-shadow: 0 0 0 3px rgba(23, 77, 120, .12);
+}
+
+/* Buttons */
+body:has(#heroSlider) .orange-button,
+body:has(#heroSlider) .green-button a {
+  border: 0;
+  border-radius: 7px;
+  background: var(--ejar-corporate-blue);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .2px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+body:has(#heroSlider) .orange-button:hover,
+body:has(#heroSlider) .green-button a:hover {
+  background: var(--ejar-corporate-navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Contact and map */
+body:has(#heroSlider) #contact-section {
+  background: #fff;
+}
+
+body:has(#heroSlider) .intro-panel {
+  padding: 30px;
+  background: var(--ejar-corporate-paper);
+}
+
+body:has(#heroSlider) .intro-panel h3 {
+  color: var(--ejar-corporate-navy);
+  font-weight: 800;
+}
+
+body:has(#heroSlider) .trust-list li,
+body:has(#heroSlider) .trust-list a {
+  color: var(--ejar-corporate-ink);
+  line-height: 1.8;
+}
+
+body:has(#heroSlider) .google-map-card {
+  overflow: hidden;
+  background: #fff;
+}
+
+body:has(#heroSlider) .google-map-card iframe {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  border: 0;
+}
+
+/* Dynamic content areas */
+body:has(#heroSlider) #homepageGalleryContainer,
+body:has(#heroSlider) #homepageBlogContainer {
+  row-gap: 24px;
+}
+
+body:has(#heroSlider) #homepageGalleryContainer > *,
+body:has(#heroSlider) #homepageBlogContainer > * {
+  margin-bottom: 24px;
+}
+
+body:has(#heroSlider) #homepageTestimonials {
+  padding: 12px 0;
+}
+
+/* Footer */
+body:has(#heroSlider) .site-footer-extended {
+  padding: 76px 0 42px;
+  background: var(--ejar-corporate-navy);
+  border-top: 4px solid var(--ejar-corporate-gold);
+}
+
+body:has(#heroSlider) .site-footer-extended h3 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+body:has(#heroSlider) .site-footer-extended p,
+body:has(#heroSlider) .site-footer-extended a {
+  color: rgba(255, 255, 255, .76);
+  line-height: 1.8;
+}
+
+body:has(#heroSlider) .site-footer-extended a:hover {
+  color: var(--ejar-corporate-gold);
+}
+
+body:has(#heroSlider) .site-footer-extended .footer-brand img {
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+body:has(#heroSlider) .site-footer-extended .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+}
+
+/* Language control */
+body:has(#heroSlider) .language-floating {
+  z-index: 1000;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 8px;
+  background: var(--ejar-corporate-navy);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+/* Responsive refinements */
+@media (max-width: 991px) {
+  body:has(#heroSlider) .header-area,
+  body:has(#heroSlider) .header-area .main-nav {
+    height: 82px;
+    min-height: 82px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .logo {
+    line-height: 82px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .logo img {
+    max-height: 58px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav {
+    margin-top: 0;
+    background: var(--ejar-corporate-navy);
+    border-radius: 0 0 12px 12px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li {
+    padding: 0 18px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li a {
+    color: #fff;
+  }
+
+  body:has(#heroSlider) #heroSlider,
+  body:has(#heroSlider) .swiper-container,
+  body:has(#heroSlider) .slide-inner.ejar-slide {
+    min-height: 620px;
+  }
+
+  body:has(#heroSlider) .slide-inner.ejar-slide {
+    padding-top: 145px;
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 575px) {
+  body:has(#heroSlider) #heroSlider,
+  body:has(#heroSlider) .swiper-container,
+  body:has(#heroSlider) .slide-inner.ejar-slide {
+    min-height: 590px;
+  }
+
+  body:has(#heroSlider) .slide-inner.ejar-slide {
+    padding-top: 130px;
+  }
+
+  body:has(#heroSlider) .slide-inner .header-text h1,
+  body:has(#heroSlider) .slide-inner .header-text h2 {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  body:has(#heroSlider) .slide-inner .header-text p {
+    font-size: 15px;
+  }
+
+  body:has(#heroSlider) .page-shell,
+  body:has(#heroSlider) .inquiry-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  body:has(#heroSlider) .expertise-card,
+  body:has(#heroSlider) .intro-panel {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(#heroSlider) *,
+  body:has(#heroSlider) *::before,
+  body:has(#heroSlider) *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Premium mobile navigation refinement */
+@media (max-width: 1199px) {
+  body:has(#heroSlider) .header-area .main-nav .menu-trigger {
+    top: 20px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(214, 168, 79, .55);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .07);
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .menu-trigger span,
+  body:has(#heroSlider) .header-area .main-nav .menu-trigger span::before,
+  body:has(#heroSlider) .header-area .main-nav .menu-trigger span::after {
+    left: 6px;
+    width: 27px;
+    background: #fff;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav {
+    padding: 12px !important;
+    border: 1px solid rgba(214, 168, 79, .35);
+    border-radius: 12px;
+    background: var(--ejar-corporate-navy);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li a,
+  body:has(#heroSlider) .header-area .main-nav .nav li:last-child a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 15px !important;
+    border-radius: 7px;
+    background: transparent !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li a:hover,
+  body:has(#heroSlider) .header-area .main-nav .nav li a.active {
+    background: rgba(214, 168, 79, .13) !important;
+    color: var(--ejar-corporate-gold) !important;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li:last-child {
+    margin-top: 8px;
+  }
+
+  body:has(#heroSlider) .header-area .main-nav .nav li:last-child a {
+    justify-content: center;
+    background: var(--ejar-corporate-gold) !important;
+    color: var(--ejar-corporate-navy) !important;
+    font-weight: 800;
+  }
+}
+
+@media (max-width: 767px) {
+  body:has(#heroSlider) .header-area .main-nav .menu-trigger {
+    top: 16px;
+    right: 8px;
+  }
+}
