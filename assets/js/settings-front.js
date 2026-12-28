@@ -49,6 +49,14 @@ async function loadPublicSettings() {
             error
         );
 
+        applyPublicSettings({
+            facebook: "https://facebook.com/ejargroupsarl",
+            instagram: "https://instagram.com/ejargroup",
+            linkedin: "https://linkedin.com/company/ejargroup",
+            youtube: "https://youtube.com/@ejargroup",
+            phone: "237695129507"
+        });
+
     }
 
 }
@@ -175,6 +183,16 @@ function applyPublicSettings(settings) {
         settings.youtube
     );
 
+    applySocialLink(
+        "tiktok",
+        settings.tiktok
+    );
+
+    applySocialLink(
+        "whatsapp",
+        settings.whatsapp || settings.phone
+    );
+
 
     // ------------------------------------
     // LOGO
@@ -200,6 +218,20 @@ function applyPublicSettings(settings) {
 
         });
 
+    [
+        "ejar_brand_image",
+        "cleaners_brand_image",
+        "swift_brand_image"
+    ].forEach(function (key) {
+        if (!settings[key]) return;
+
+        document
+            .querySelectorAll('[data-setting-brand-image="' + key + '"]')
+            .forEach(function (element) {
+                element.src = API.assetUrl(settings[key]);
+            });
+    });
+
 }
 
 
@@ -211,13 +243,27 @@ function applySocialLink(type, url) {
 
     if (!url) return;
 
+    let href = String(url).trim();
+
+    if (type === "whatsapp") {
+        const firstNumber = href.split("/")[0];
+        let digits = firstNumber.replace(/\D/g, "");
+        if (digits.length > 8 && digits.charAt(0) === "0") digits = "237" + digits.slice(1);
+        href = digits ? `https://wa.me/${digits}` : "";
+    } else if (!/^(?:https?:)?\/\//i.test(href)) {
+        href = `https://${href}`;
+    }
+
+    if (!href) return;
+
     document
         .querySelectorAll(
             `[data-setting-social="${type}"]`
         )
         .forEach(element => {
 
-            element.href = url;
+            element.href = href;
+            element.hidden = false;
 
         });
 

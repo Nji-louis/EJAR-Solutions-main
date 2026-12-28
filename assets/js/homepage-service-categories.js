@@ -31,6 +31,12 @@ async function loadHomepageServiceCategories() {
         return "fas fa-briefcase";
     };
 
+    const slugify = (value) => String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
     try {
         const [groups, categories, services] = await Promise.all([
             Api.publicGet("/service-groups/public"),
@@ -61,15 +67,13 @@ async function loadHomepageServiceCategories() {
             );
 
             const categoryIcon = safeIcon(categoryServices[0]?.icon);
+            const categorySlug = slugify(category.name);
+            const categoryUrl = `our-services.html#service-category-${encodeURIComponent(categorySlug)}`;
 
             const serviceLinks = categoryServices.map(service => {
-                const serviceUrl = service.slug
-                    ? `service-detail.html?slug=${encodeURIComponent(service.slug)}`
-                    : "our-services.html";
-
                 return `
                     <li>
-                        <a href="${escapeHTML(serviceUrl)}">
+                        <a href="${escapeHTML(categoryUrl)}">
                             <i class="${escapeHTML(safeIcon(service.icon))}" aria-hidden="true"></i>
                             ${escapeHTML(service.title)}
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -82,7 +86,7 @@ async function loadHomepageServiceCategories() {
                 <div class="col-lg-6">
                     <article class="service-item service-category-card">
                         <i class="${escapeHTML(categoryIcon)}" aria-hidden="true"></i>
-                        <h3>${escapeHTML(category.name)}</h3>
+                        <h3><a href="${escapeHTML(categoryUrl)}">${escapeHTML(category.name)}</a></h3>
                         ${category.description ? `
                             <p>${escapeHTML(category.description)}</p>
                         ` : ""}

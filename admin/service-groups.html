@@ -41,6 +41,7 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>ID</th>
+                                    <th>Image</th>
                                     <th>Group Name</th>
                                     <th>Slug</th>
                                     <th>Display Order</th>
@@ -51,7 +52,7 @@
 
                             <tbody id="groupsTable">
                                 <tr>
-                                    <td colspan="6" class="text-center">
+                                    <td colspan="7" class="text-center">
                                         Loading service groups...
                                     </td>
                                 </tr>
@@ -96,6 +97,17 @@
                         <label class="form-label">Description</label>
                         <textarea id="group_description" class="form-control"
                             rows="4" placeholder="Describe this main service group."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="group_image">Group Image</label>
+                        <input type="file" id="group_image" class="form-control"
+                            accept="image/*">
+                        <div class="form-text">
+                            Leave empty when editing to keep the existing image.
+                        </div>
+                        <img id="group_image_preview" alt="Service group image preview"
+                            style="display:none;width:180px;height:120px;object-fit:cover;border-radius:8px;margin-top:10px;">
                     </div>
 
                     <div class="mb-3">

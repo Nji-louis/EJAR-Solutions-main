@@ -25,7 +25,7 @@
     <div class="container">
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="index.html" class="logo brand-logo" aria-label="EJAR GROUP SARL home">
-          <img src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL" data-setting-logo>
+          <img src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL" data-setting-logo>
         </a>
         <ul class="nav">
           <li><a href="index.html">Home</a></li>
@@ -280,10 +280,10 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-2 footer-brand">
-          <img  src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL" data-setting-logo>
+          <img  src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL" data-setting-logo>
           <p>Business consulting, corporate services, cleaning solutions, logistics, moving, delivery, and operational support.</p>
           <div class="social-links" aria-label="Social links">
-            <a href="mailto:ejar7070@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+            <a href="mailto:info@ejargroup.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
             <a href="https://wa.me/237695129507" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>

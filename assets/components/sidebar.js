@@ -14,7 +14,7 @@
                 ["services.html", "fa-briefcase", "Services"],
                 ["service-categories.html", "fa-folder-open", "Service Categories"],
                 ["service-groups.html", "fa-sitemap", "Service Groups"],
-                ["partners.html", "fa-handshake-o", "Partners"],
+                ["partners.html", "fa-handshake-o", "Our Brands"],
                 ["gallery.html", "fa-picture-o", "Gallery"],
                 ["blogs.html", "fa-pencil-square-o", "Blog"],
                 ["testimonials.html", "fa-comments-o", "Testimonials"],

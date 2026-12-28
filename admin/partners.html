@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Partners | EJAR Admin</title>
+<title>Our Brands | EJAR Admin</title>
 
 <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -48,7 +48,35 @@ border:1px solid #ddd;border-radius:6px;background:#fff;
 
 <div class="main">
 
-    <h2 class="mb-4">Partners</h2>
+    <h2 class="mb-4">Our Brands</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Brand Images</span>
+            <button type="button" class="btn btn-success btn-sm" id="saveBrandImages">
+                <i class="fa fa-save"></i> Save Brand Images
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label" for="ejar_brand_image">EJAR GROUP SARL Image</label>
+                    <input type="file" id="ejar_brand_image" class="form-control" accept="image/*">
+                    <img id="ejar_brand_image_preview" class="admin-image-preview mt-3" alt="EJAR brand preview">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="cleaners_brand_image">Perfect Cleaners Image</label>
+                    <input type="file" id="cleaners_brand_image" class="form-control" accept="image/*">
+                    <img id="cleaners_brand_image_preview" class="admin-image-preview mt-3" alt="Perfect Cleaners brand preview">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="swift_brand_image">Swift Moves Image</label>
+                    <input type="file" id="swift_brand_image" class="form-control" accept="image/*">
+                    <img id="swift_brand_image_preview" class="admin-image-preview mt-3" alt="Swift Moves brand preview">
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="card shadow-sm">
 

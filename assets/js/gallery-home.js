@@ -37,19 +37,9 @@ async function loadHomepageGallery() {
 
 
         if (!Array.isArray(gallery)) {
-
-            console.error(
-                "Gallery API did not return an array:",
-                gallery
-            );
-
+            showHomepageGalleryFallback(container);
             return;
-
         }
-
-
-        container.innerHTML = "";
-
 
         // Show only the first 3 gallery images
         // on the homepage.
@@ -57,7 +47,12 @@ async function loadHomepageGallery() {
         const featuredGallery =
             gallery.slice(0, 3);
 
+        if (!featuredGallery.length) {
+            showHomepageGalleryFallback(container);
+            return;
+        }
 
+        container.innerHTML = "";
         featuredGallery.forEach(image => {
 
             const imageUrl =
@@ -65,20 +60,27 @@ async function loadHomepageGallery() {
                     ? API.assetUrl(image.image)
                     : "assets/images/service-details-01.jpg";
 
+            const safeTitle =
+                String(image.title || "EJAR GROUP SARL gallery image")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
 
             container.innerHTML += `
 
-                <div class="col-lg-4">
+                <div class="col-lg-4 col-md-6 col-12">
 
                     <div class="gallery-card">
 
                         <img
                             src="${imageUrl}"
-                            alt="${image.title || "EJAR GROUP SARL gallery image"}"
-                            class="img-fluid">
+                            alt="${safeTitle}"
+                            class="img-fluid"
+                            onerror="this.onerror=null;this.src='assets/images/service-details-01.jpg';"
+                            data-gallery-fallback="assets/images/service-details-01.jpg">
 
                         <h4>
-                            ${image.title || ""}
+                            ${safeTitle}
                         </h4>
 
                     </div>
@@ -89,6 +91,13 @@ async function loadHomepageGallery() {
 
         });
 
+        container.querySelectorAll("[data-gallery-fallback]").forEach(function (image) {
+            image.addEventListener("error", function () {
+                if (image.dataset.galleryFallbackApplied === "true") return;
+                image.dataset.galleryFallbackApplied = "true";
+                image.src = image.dataset.galleryFallback;
+            });
+        });
 
     }
 
@@ -99,6 +108,32 @@ async function loadHomepageGallery() {
             error
         );
 
+        const container =
+            document.getElementById("homepageGalleryContainer");
+        if (container) showHomepageGalleryFallback(container);
+
     }
 
+}
+
+function showHomepageGalleryFallback(container) {
+    const fallbackGallery = [
+        { title: "Business Consulting", image: "assets/images/slide-01.jpg" },
+        { title: "Professional Cleaning", image: "assets/images/slide-02.jpg" },
+        { title: "Logistics Services", image: "assets/images/service-details-01.jpg" }
+    ];
+
+    container.innerHTML = fallbackGallery.map(function (image) {
+        return `
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="gallery-card">
+                    <img
+                        src="${image.image}"
+                        alt="${image.title}"
+                        class="img-fluid">
+                    <h4>${image.title}</h4>
+                </div>
+            </div>
+        `;
+    }).join("");
 }

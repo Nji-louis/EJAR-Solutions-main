@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="assets/css/fontawesome.css">
   <link rel="stylesheet" href="assets/css/templatemo-574-mexant.css">
 </head>
-<body>
+<body class="cleaners-page">
   <header class="header-area header-sticky">
-    <div class="container">
+    <div class="container w3-auto">
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="index.html" class="logo brand-logo" aria-label="EJAR GROUP SARL home">
-          <img src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL"></a>
+          <img class="w3-image" src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL"></a>
           <ul class="nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="about-us.html">About Us</a></li>
@@ -33,7 +33,7 @@
     </header>
   <main>
     <div class="page-heading">
-      <div class="container">
+      <div class="container w3-auto">
         <div class="header-text">
           <h1>Perfect Cleaners by Ejar</h1>
           <div class="div-dec"></div>
@@ -42,8 +42,8 @@
       </div>
     </div>
     <section class="page-shell">
-      <div class="container">
-        <div class="row">
+      <div class="container w3-auto">
+        <div class="row gallery-slideshow" data-gallery-slideshow data-autoplay="7000" aria-label="Perfect Cleaners project slideshow">
           <div class="col-lg-3 col-md-6">
             <article class="enterprise-card">
               <i class="fas fa-home"></i>
@@ -76,28 +76,46 @@
       </div>
     </section>
     <section class="page-shell soft">
-      <div class="container">
+      <div class="container w3-auto">
         <div class="section-heading">
           <h6>Service Gallery</h6>
           <h2>Cleaning project categories</h2>
         </div>
         <div class="row">
-          <div class="col-lg-4">
+          <div class="col-lg-4 col-md-6">
             <figure class="gallery-card">
-              <img src="assets/images/service-image-02.jpg" alt="Residential cleaning project">
-              <figcaption>Residential Cleaning</figcaption>
+              <button type="button" data-lightbox="assets/images/service-image-02.jpg" aria-label="Open residential cleaning photo">
+                <img class="w3-image" src="assets/images/service-image-02.jpg" alt="Residential cleaning project">
+                <span class="gallery-card__action" aria-hidden="true"><i class="fas fa-expand"></i></span>
+              </button>
+              <figcaption>
+                <span>Residential Cleaning</span>
+                <small>Homes &amp; apartments</small>
+              </figcaption>
             </figure>
           </div>
-          <div class="col-lg-4">
+          <div class="col-lg-4 col-md-6">
             <figure class="gallery-card">
-              <img src="assets/images/service-details-02.jpg" alt="Commercial cleaning project">
-              <figcaption>Commercial Cleaning</figcaption>
+              <button type="button" data-lightbox="assets/images/service-details-01.jpg" aria-label="Open commercial cleaning photo">
+                <img class="w3-image" src="assets/images/service-details-01.jpg" alt="Commercial cleaning project">
+                <span class="gallery-card__action" aria-hidden="true"><i class="fas fa-expand"></i></span>
+              </button>
+              <figcaption>
+                <span>Commercial Cleaning</span>
+                <small>Offices &amp; facilities</small>
+              </figcaption>
             </figure>
           </div>
-          <div class="col-lg-4">
+          <div class="col-lg-4 col-md-6">
             <figure class="gallery-card">
-              <img src="assets/images/about-us.jpg" alt="Scheduled cleaning team preparation">
-              <figcaption>Scheduled Service</figcaption>
+              <button type="button" data-lightbox="assets/images/service-image-03.jpg" aria-label="Open scheduled cleaning photo">
+                <img class="w3-image" src="assets/images/service-image-03.jpg" alt="Scheduled cleaning team preparation">
+                <span class="gallery-card__action" aria-hidden="true"><i class="fas fa-expand"></i></span>
+              </button>
+              <figcaption>
+                <span>Scheduled Service</span>
+                <small>Reliable recurring care</small>
+              </figcaption>
             </figure>
           </div>
         </div>
@@ -112,15 +130,23 @@
     </section>
 
   </main>
+  <div class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Cleaning project photo">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo">Close</button>
+    <img class="w3-image" alt="">
+  </div>
   <footer class="site-footer-extended">
-    <div class="container">
+    <div class="container w3-auto">
       <div class="row">
         <div class="col-lg-2 footer-brand">
-          <img  src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL" data-setting-logo>
+          <img class="w3-image"  src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL" data-setting-logo>
           <p>Business consulting, corporate services, cleaning solutions, logistics, moving, delivery, and operational support.</p>
-          <div class="social-links" aria-label="Social links">
-            <a href="mailto:ejar7070@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
-            <a href="https://wa.me/237695129507" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <div class="social-links" aria-label="Social links" data-social-placeholders="true">
+            <a href="#" data-setting-social="facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer" hidden><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" data-setting-social="instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer" hidden><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" data-setting-social="tiktok" aria-label="TikTok" target="_blank" rel="noopener noreferrer" hidden><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+            <a href="#" data-setting-social="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" hidden><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:info@ejargroup.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+            <a href="https://wa.me/237695129507" data-setting-social="whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
         <div class="col-lg-2">
@@ -180,5 +206,6 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/settings-front.js"></script>
+  <script src="assets/js/gallery-slideshow.js"></script>
 </body>
 </html>

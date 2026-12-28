@@ -25,7 +25,7 @@
         "@type": "Organization",
         "name": "EJAR GROUP SARL",
         "url": "https://www.ejarsolutions.com/",
-        "email": "ejar7070@gmail.com",
+        "email": "info@ejargroup.com",
         "sameAs": [
           "https://www.instagram.com/",
           "https://www.tiktok.com/",
@@ -58,7 +58,7 @@
           <div class="row">
               <div class="col-12">
                   <nav class="main-nav" aria-label="Primary navigation">
-                      <a href="index.html" class="logo brand-logo" aria-label="EJAR GROUP SARL home"><img src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL" data-setting-logo></a>
+                      <a href="index.html" class="logo brand-logo" aria-label="EJAR GROUP SARL home"><img src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL" data-setting-logo></a>
                       <ul class="nav">
                           <li><a href="index.html" class="active">Home</a></li>
                           <li><a href="about-us.html">About Us</a></li>
@@ -755,7 +755,7 @@
             <h3>Contact Details</h3>
             <ul class="trust-list">
               <li><a href="tel:+237695129507" data-setting="phone">Phone: +237 6 95 12 95 07</a></li>
-              <li><a href="mailto:ejar7070@gmail.com" data-setting="email">Email: ejar7070@gmail.com</a></li>
+              <li><a href="mailto:info@ejargroup.com" data-setting="email">Email: info@ejargroup.com</a></li>
               <li>Address: <a href="https://www.google.com/maps/search/?api=1&amp;query=Douala-Bonaberie%2C%20Cameroon" target="_blank" rel="noopener" data-setting="address">Douala-Bonaberie</a></li>
             </ul>
             <div class="google-map-card compact-map">
@@ -783,10 +783,10 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-2 footer-brand">
-          <img  src="assets/images/ejar-logo.jpg" alt="EJAR GROUP SARL" data-setting-logo>
+          <img  src="assets/images/ejar-logo.png" alt="EJAR GROUP SARL" data-setting-logo>
           <p>Business consulting, corporate services, cleaning solutions, logistics, moving, delivery, and operational support.</p>
           <div class="social-links" aria-label="Social links">
-            <a href="mailto:ejar7070@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+            <a href="mailto:info@ejargroup.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
             <a href="https://wa.me/237695129507" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>

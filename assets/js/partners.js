@@ -4,6 +4,59 @@
 
 let editingPartner = null;
 
+async function loadBrandImages() {
+    try {
+        const settings = await Api.get("/settings");
+        ["ejar_brand_image", "cleaners_brand_image", "swift_brand_image"].forEach(function (key) {
+            const preview = document.getElementById(key + "_preview");
+            if (preview && settings[key]) preview.src = API.assetUrl(settings[key]);
+        });
+    } catch (error) {
+        console.error("Unable to load brand images:", error);
+    }
+}
+
+async function saveBrandImages() {
+    const button = document.getElementById("saveBrandImages");
+    button.disabled = true;
+
+    try {
+        const currentSettings = await Api.get("/settings");
+        const keys = ["ejar_brand_image", "cleaners_brand_image", "swift_brand_image"];
+        const brandImages = {};
+        let selectedCount = 0;
+
+        for (const key of keys) {
+            const file = document.getElementById(key).files[0];
+            if (file) {
+                selectedCount++;
+                const uploadResult = await Api.upload(file);
+                if (!uploadResult.success) {
+                    alert(uploadResult.message || "Unable to upload brand image.");
+                    return;
+                }
+                brandImages[key] = uploadResult.imageUrl;
+            } else {
+                brandImages[key] = currentSettings[key] || "";
+            }
+        }
+
+        if (!selectedCount) {
+            alert("Select at least one brand image to update.");
+            return;
+        }
+
+        const result = await Api.put("/settings", brandImages);
+        alert(result.message || "Brand images saved.");
+        await loadBrandImages();
+    } catch (error) {
+        console.error("Unable to save brand images:", error);
+        alert(error.message || "Unable to save brand images.");
+    } finally {
+        button.disabled = false;
+    }
+}
+
 // ========================================
 // INIT
 // ========================================
@@ -11,6 +64,18 @@ let editingPartner = null;
 document.addEventListener("DOMContentLoaded", () => {
 
     loadPartners();
+    loadBrandImages();
+
+    ["ejar_brand_image", "cleaners_brand_image", "swift_brand_image"].forEach(function (key) {
+        const input = document.getElementById(key);
+        if (!input) return;
+        input.addEventListener("change", function () {
+            const file = input.files[0];
+            if (!file) return;
+            const preview = document.getElementById(key + "_preview");
+            if (preview) preview.src = URL.createObjectURL(file);
+        });
+    });
 
     document
         .getElementById("addPartner")
@@ -19,6 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document
         .getElementById("savePartner")
         .addEventListener("click", savePartner);
+
+    document
+        .getElementById("saveBrandImages")
+        .addEventListener("click", saveBrandImages);
 
 });
 

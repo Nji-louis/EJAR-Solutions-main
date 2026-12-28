@@ -3,6 +3,7 @@
 // ========================================
 
 let editingGroupId = null;
+let editingGroupImage = "";
 
 document.addEventListener("DOMContentLoaded", () => {
     loadGroups();
@@ -13,6 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
         form.addEventListener("submit", saveGroup);
     }
 
+    document.getElementById("group_image")?.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("group_image_preview");
+        if (!file || !preview) return;
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    });
+
     document.getElementById("addGroup")?.addEventListener("click", () => {
         editingGroupId = null;
         form?.reset();
@@ -20,6 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("group_display_order").value = 0;
         document.getElementById("group_status").value = "active";
         document.getElementById("group-submit").innerText = "Save Group";
+        editingGroupImage = "";
+        document.getElementById("group_image").value = "";
+        document.getElementById("group_image_preview").style.display = "none";
     });
 });
 
@@ -35,7 +47,7 @@ async function loadGroups() {
         if (!Array.isArray(groups) || groups.length === 0) {
             table.innerHTML = `
                 <tr>
-                    <td colspan="6" class="text-center text-muted py-4">
+                    <td colspan="7" class="text-center text-muted py-4">
                         No service groups found. Click "Add Service Group" to create one.
                     </td>
                 </tr>
@@ -47,6 +59,13 @@ async function loadGroups() {
             table.innerHTML += `
                 <tr>
                     <td>${group.id}</td>
+                    <td>
+                        ${group.image
+                            ? `<img src="${API.assetUrl(group.image)}"
+                                alt="${escapeGroupHTML(group.name)}"
+                                style="width:90px;height:60px;object-fit:cover;border-radius:6px;">`
+                            : '<span class="text-muted">No image</span>'}
+                    </td>
                     <td>${escapeGroupHTML(group.name)}</td>
                     <td>${escapeGroupHTML(group.slug || "")}</td>
                     <td>${group.display_order ?? 0}</td>
@@ -78,7 +97,7 @@ async function loadGroups() {
 
         table.innerHTML = `
             <tr>
-                <td colspan="6" class="text-center text-danger py-4">
+                <td colspan="7" class="text-center text-danger py-4">
                     Unable to load service groups.
                 </td>
             </tr>
@@ -90,10 +109,23 @@ async function loadGroups() {
 async function saveGroup(event) {
     event.preventDefault();
 
+    let imageUrl = editingGroupImage;
+    const imageFile = document.getElementById("group_image").files[0];
+
+    if (imageFile) {
+        const uploadResult = await Api.upload(imageFile);
+        if (!uploadResult.success) {
+            alert(uploadResult.message || "Unable to upload the group image.");
+            return;
+        }
+        imageUrl = uploadResult.imageUrl;
+    }
+
     const group = {
         name: document.getElementById("group_name").value.trim(),
         slug: document.getElementById("group_slug").value.trim().toLowerCase(),
         description: document.getElementById("group_description").value.trim(),
+        image: imageUrl,
         display_order: Number(document.getElementById("group_display_order").value) || 0,
         status: document.getElementById("group_status").value
     };
@@ -106,8 +138,10 @@ async function saveGroup(event) {
         alert(result.message || "Service group saved successfully.");
 
         editingGroupId = null;
+        editingGroupImage = "";
         document.getElementById("groupForm").reset();
         document.getElementById("group-submit").innerText = "Save Group";
+        document.getElementById("group_image_preview").style.display = "none";
 
         bootstrap.Modal.getInstance(
             document.getElementById("groupModal")
@@ -127,6 +161,7 @@ async function editGroup(id) {
         const group = await Api.get(`/service-groups/${id}`);
 
         editingGroupId = id;
+        editingGroupImage = group.image || "";
 
         document.getElementById("group_name").value = group.name || "";
         document.getElementById("group_slug").value = group.slug || "";
@@ -134,6 +169,15 @@ async function editGroup(id) {
         document.getElementById("group_display_order").value = group.display_order ?? 0;
         document.getElementById("group_status").value = group.status || "active";
         document.getElementById("group-submit").innerText = "Update Group";
+        document.getElementById("group_image").value = "";
+
+        const preview = document.getElementById("group_image_preview");
+        if (editingGroupImage) {
+            preview.src = API.assetUrl(editingGroupImage);
+            preview.style.display = "block";
+        } else {
+            preview.style.display = "none";
+        }
 
         new bootstrap.Modal(
             document.getElementById("groupModal")

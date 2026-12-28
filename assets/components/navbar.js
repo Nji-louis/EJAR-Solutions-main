@@ -3,7 +3,7 @@
         "dashboard.html": "Dashboard",
         "counters.html": "Homepage Counters",
         "why_choose_us.html": "Why Choose Us",
-        "partners.html": "Partners",
+        "partners.html": "Our Brands",
         "gallery.html": "Gallery",
         "blogs.html": "Blog",
         "testimonials.html": "Testimonials",

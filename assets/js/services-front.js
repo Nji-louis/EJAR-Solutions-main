@@ -14,6 +14,14 @@ function escapeHTML(value) {
     }[char]));
 }
 
+function slugifyServiceName(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
+
 async function loadServices() {
     const container = document.getElementById("servicesContainer");
     if (!container) return;
@@ -50,8 +58,15 @@ async function loadServices() {
 
             output += `
                 <div class="col-lg-12">
-                    <h3 id="service-group-${escapeHTML(group.slug)}" class="service-group-title">${escapeHTML(group.name)}</h3>
-                    ${group.description ? `<p>${escapeHTML(group.description)}</p>` : ""}
+                    <article class="service-group-banner">
+                        ${group.image
+                            ? `<img src="${escapeHTML(API.assetUrl(group.image))}" alt="${escapeHTML(group.name)}" loading="lazy">`
+                            : ""}
+                        <div class="service-group-banner__content">
+                            <h3 id="service-group-${escapeHTML(group.slug)}" class="service-group-title">${escapeHTML(group.name)}</h3>
+                            ${group.description ? `<p>${escapeHTML(group.description)}</p>` : ""}
+                        </div>
+                    </article>
                 </div>
             `;
 
@@ -74,7 +89,7 @@ async function loadServices() {
 
                 output += `
                     <div class="col-lg-12">
-                        <h4 class="service-group-title">${escapeHTML(categoryName)}</h4>
+                        <h4 id="service-category-${escapeHTML(slugifyServiceName(categoryName))}" class="service-group-title">${escapeHTML(categoryName)}</h4>
                     </div>
                 `;
 
@@ -131,6 +146,17 @@ async function loadServices() {
             : '<p class="text-center">Our services are currently being updated. Please contact EJAR GROUP SARL.</p>';
 
         renderDivisionLinks(groups);
+
+        if (window.location.hash) {
+            requestAnimationFrame(() => {
+                const target = document.querySelector(window.CSS && CSS.escape
+                    ? CSS.escape(window.location.hash.slice(1)).replace(/^/, "#")
+                    : window.location.hash);
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        }
 
         console.log("Services loaded from database:", serviceNumber);
 

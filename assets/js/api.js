@@ -140,25 +140,57 @@ async put(endpoint, data) {
 
 async upload(file) {
 
+    if (!file || !file.type || !file.type.startsWith("image/")) {
+        return {
+            success: false,
+            message: "Please select a valid image file."
+        };
+    }
+
     const formData = new FormData();
 
     formData.append("image", file);
 
-    const response = await fetch(
-        `${API.BASE_URL}/uploads`,
-        {
-            method: "POST",
+    let lastNetworkError = null;
 
-            headers: {
-                "Authorization": `Bearer ${this.getToken()}`
-            },
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 120000);
 
-            body: formData
+        try {
+            const response = await fetch(
+                `${API.BASE_URL}/uploads`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization": `Bearer ${this.getToken()}`
+                    },
+
+                    body: formData,
+                    signal: controller.signal
+                }
+            );
+
+            window.clearTimeout(timeoutId);
+            return await this.parseResponse(response, true);
         }
-    );
+        catch (error) {
+            window.clearTimeout(timeoutId);
+            lastNetworkError = error;
 
-    return await this.parseResponse(response, true);
+            if (attempt < 2) {
+                await new Promise(resolve => window.setTimeout(resolve, 750 * (attempt + 1)));
+            }
+        }
+    }
 
+    console.error("Upload failed after retries:", lastNetworkError);
+
+    return {
+        success: false,
+        message: "The upload was interrupted by a network connection change. Check your connection and try again."
+    };
 }
 
 

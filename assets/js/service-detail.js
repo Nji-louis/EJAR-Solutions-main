@@ -14,22 +14,45 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("service-title").textContent = service.title;
         document.getElementById("service-short-description").textContent = service.short_description || "";
 
+        container.innerHTML = "";
+        const layout = document.createElement("div");
+        layout.className = "service-detail-layout";
+
         if (service.image) {
+            const media = document.createElement("div");
+            media.className = "service-detail-media";
             const img = document.createElement("img");
             img.className = "service-card-image";
             img.src = API.assetUrl(service.image);
             img.alt = service.title;
             img.loading = "lazy";
-            container.appendChild(img);
+            img.onerror = function () {
+                if (img.dataset.fallbackApplied) return;
+                img.dataset.fallbackApplied = "true";
+                img.src = "assets/images/service-details-01.jpg";
+            };
+            media.appendChild(img);
+            layout.appendChild(media);
         }
 
-        const group = document.createElement("p");
-        group.textContent = "Service Group: " + (service.group_name || "EJAR GROUP SARL");
-        container.appendChild(group);
+        const content = document.createElement("div");
+        content.className = "service-detail-content";
 
-        const category = document.createElement("p");
-        category.textContent = "Category: " + (service.category_name || "");
-        container.appendChild(category);
+        const facts = document.createElement("dl");
+        facts.className = "service-detail-facts";
+        [
+            ["Service Group", service.group_name || "EJAR GROUP SARL"],
+            ["Category", service.category_name || "General"]
+        ].forEach(function ([label, value]) {
+            const fact = document.createElement("div");
+            const term = document.createElement("dt");
+            const description = document.createElement("dd");
+            term.textContent = label;
+            description.textContent = value;
+            fact.append(term, description);
+            facts.appendChild(fact);
+        });
+        content.appendChild(facts);
 
         const description = String(service.description || "").trim();
 
@@ -41,12 +64,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                 li.textContent = item;
                 list.appendChild(li);
             });
-            container.appendChild(list);
+            content.appendChild(list);
         } else {
             const paragraph = document.createElement("p");
             paragraph.textContent = description || service.short_description || "Please contact us for more information about this service.";
-            container.appendChild(paragraph);
+            content.appendChild(paragraph);
         }
+
+        layout.appendChild(content);
+        container.appendChild(layout);
     } catch (error) {
         console.error("Unable to load service details:", error);
         document.getElementById("service-title").textContent = "Service unavailable";

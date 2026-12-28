@@ -6,7 +6,8 @@
 .brand-lockup small { margin-top:6px; font-size:10px; font-weight:400; letter-spacing:.055em; }
 .services-menu { position:relative; }
 .services-menu>a .fa { margin-left:5px; font-size:11px; }
-.services-dropdown { position:absolute; top:calc(100% + 16px); left:-18px; z-index:1003; display:none; width:275px; padding:9px; border:1px solid rgba(100,214,195,.42); border-top:3px solid #64d6c3; border-radius:3px; background:#071f32; box-shadow:0 18px 45px rgba(0,0,0,.28); }
+.services-dropdown { position:absolute; top:100%; left:-18px; z-index:1003; display:none; width:275px; padding:9px; border:1px solid rgba(100,214,195,.42); border-top:3px solid #64d6c3; border-radius:3px; background:#071f32; box-shadow:0 18px 45px rgba(0,0,0,.28); }
+.services-dropdown::before { position:absolute; right:0; bottom:100%; left:0; height:16px; content:""; }
 .services-menu:hover .services-dropdown,.services-menu:focus-within .services-dropdown,.services-menu.is-open .services-dropdown { display:block; }
 .services-dropdown a { display:flex!important; align-items:center; min-height:39px!important; padding:10px 12px!important; border:0!important; border-radius:2px!important; background:transparent!important; color:#e6f0f2!important; font-size:12px!important; line-height:1.3!important; text-align:left!important; }
 .services-dropdown a:first-child { margin-bottom:5px; border-bottom:1px solid rgba(255,255,255,.16)!important; color:#8fe3d5!important; font-weight:700; }

@@ -20,7 +20,7 @@
     bar.innerHTML =
       '<div class="container ejar-service-bar__inner">' +
         '<span><i class="fas fa-clock" aria-hidden="true"></i> Mon–Sat: 8:00 AM–6:00 PM</span>' +
-        '<a href="mailto:ejar7070@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ejar7070@gmail.com</a>' +
+        '<a href="mailto:info@ejargroup.com"><i class="fas fa-envelope" aria-hidden="true"></i> info@ejargroup.com</a>' +
         '<a class="ejar-service-bar__call" href="' + rootPath + 'request-quote.html"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a service</a>' +
       '</div>';
     document.body.insertBefore(bar, header);
@@ -36,6 +36,119 @@
     lockup.className = "brand-lockup";
     lockup.innerHTML = "<strong>EJAR GROUP</strong><small>Business solutions &amp; services</small>";
     logo.appendChild(lockup);
+  }
+
+  function normalizeSocialUrl(type, value) {
+    if (!value) return "";
+    var url = String(value).trim();
+
+    if (type === "whatsapp") {
+      var firstNumber = url.split("/")[0];
+      var digits = firstNumber.replace(/\D/g, "");
+      if (digits.length > 8 && digits.charAt(0) === "0") digits = "237" + digits.slice(1);
+      return digits ? "https://wa.me/" + digits : "";
+    }
+
+    if (!/^(?:https?:)?\/\//i.test(url)) url = "https://" + url;
+    if (type === "linkedin" && /^https?:\/\/(?:www\.)?linkedin\.com\/(?:in|company)\//i.test(url) === false) {
+      return url;
+    }
+    return url;
+  }
+
+  function applyFooterSocialLinks(settings) {
+    var footer = document.querySelector("footer.site-footer-extended");
+    var links = footer ? footer.querySelector(".social-links") : null;
+
+    if (footer && !links) {
+      links = document.createElement("div");
+      links.className = "social-links";
+      links.setAttribute("aria-label", "Social links");
+      var brand = footer.querySelector(".footer-brand") || footer.querySelector(".container");
+      if (brand) brand.appendChild(links);
+    }
+
+    if (!links) return;
+
+    var platforms = [
+      ["facebook", "Facebook", "fab fa-facebook-f"],
+      ["instagram", "Instagram", "fab fa-instagram"],
+      ["tiktok", "TikTok", "fab fa-tiktok"],
+      ["linkedin", "LinkedIn", "fab fa-linkedin-in"],
+      ["whatsapp", "WhatsApp", "fab fa-whatsapp"]
+    ];
+
+    Array.prototype.forEach.call(links.querySelectorAll("a"), function (link) {
+      var href = link.getAttribute("href") || "";
+      var type = null;
+      if (/facebook/i.test(href)) type = "facebook";
+      else if (/instagram/i.test(href)) type = "instagram";
+      else if (/tiktok/i.test(href)) type = "tiktok";
+      else if (/linkedin/i.test(href)) type = "linkedin";
+      else if (/wa\.me|whatsapp/i.test(href) || link.classList.contains("whatsapp-link")) type = "whatsapp";
+      if (type) link.setAttribute("data-setting-social", type);
+    });
+
+    platforms.forEach(function (platform) {
+      var type = platform[0];
+      var value = type === "whatsapp"
+        ? (settings.whatsapp || settings.phone)
+        : settings[type];
+      var href = normalizeSocialUrl(type, value);
+      var link = links.querySelector('[data-setting-social="' + type + '"]');
+
+      if (!href) {
+        if (link) link.hidden = true;
+        return;
+      }
+
+      if (!link) {
+        link = document.createElement("a");
+        link.setAttribute("data-setting-social", type);
+        link.setAttribute("aria-label", platform[1]);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+        link.innerHTML = '<i class="' + platform[2] + '" aria-hidden="true"></i>';
+        links.appendChild(link);
+      }
+
+      link.href = href;
+      link.hidden = false;
+    });
+  }
+
+  function applyFloatingWhatsApp(settings) {
+    var whatsapp = normalizeSocialUrl("whatsapp", settings.whatsapp || settings.phone);
+    if (!whatsapp) return;
+
+    document.querySelectorAll("a.whatsapp-float").forEach(function (link) {
+      link.href = whatsapp;
+    });
+  }
+
+  async function loadPublicSocialLinks() {
+    if (typeof API === "undefined" || !API.BASE_URL) return;
+    var fallbackSettings = {
+      facebook: "https://facebook.com/ejargroupsarl",
+      instagram: "https://instagram.com/ejargroup",
+      linkedin: "https://linkedin.com/company/ejargroup",
+      youtube: "https://youtube.com/@ejargroup",
+      phone: "237695129507"
+    };
+
+    applyFooterSocialLinks(fallbackSettings);
+    applyFloatingWhatsApp(fallbackSettings);
+
+    try {
+      var response = await fetch(API.BASE_URL + "/settings/public");
+      if (!response.ok) return;
+      var data = await response.json();
+      if (!data.success || !data.settings) return;
+      applyFooterSocialLinks(data.settings);
+      applyFloatingWhatsApp(data.settings);
+    } catch (error) {
+      console.error("Unable to load public social links:", error);
+    }
   }
 
   function loadReferenceStyles() {
@@ -76,6 +189,31 @@
         '<a role="menuitem" href="' + base + 'perfect-cleaners.html">Perfect Cleaners</a>' +
         '<a role="menuitem" href="' + base + 'swift-moves.html">Swift Moves</a>' +
       '</div>');
+
+    var dropdown = parent.querySelector(".services-dropdown");
+
+    parent.addEventListener("mouseenter", function () {
+      if (!window.matchMedia("(min-width: 1200px)").matches) return;
+      menuLink.setAttribute("aria-expanded", "true");
+    });
+
+    parent.addEventListener("mouseleave", function () {
+      if (!window.matchMedia("(min-width: 1200px)").matches) return;
+      parent.classList.remove("is-open");
+      menuLink.setAttribute("aria-expanded", "false");
+    });
+
+    menuLink.addEventListener("focus", function () {
+      if (!window.matchMedia("(min-width: 1200px)").matches) return;
+      menuLink.setAttribute("aria-expanded", "true");
+    });
+
+    dropdown.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      parent.classList.remove("is-open");
+      menuLink.setAttribute("aria-expanded", "false");
+      menuLink.focus();
+    });
 
     menuLink.addEventListener("click", function (event) {
       if (window.matchMedia("(min-width: 1200px)").matches) return;
@@ -384,6 +522,14 @@ if (form.classList.contains("newsletter-form")) {
       });
     });
   });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    loadReferenceStyles();
+    addServiceBar();
+    addBrandLockup();
+    addServicesMenu();
+    loadPublicSocialLinks();
+  });
 })();
 
 /* Public-site enhancement layer. It is deliberately presentation-only: API
@@ -403,8 +549,60 @@ if (form.classList.contains("newsletter-form")) {
       }, { threshold: 0.12 })
     : null;
 
+  function closeDropdown(dropdown) {
+    dropdown.classList.remove("w3-show");
+    var trigger = dropdown.querySelector(":scope > button, :scope > a");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  }
+
+  function initDropdowns(root) {
+    if (!document.documentElement.dataset.dropdownListeners) {
+      document.documentElement.dataset.dropdownListeners = "true";
+
+      document.addEventListener("click", function (event) {
+        if (event.target.closest(".w3-dropdown-click")) return;
+        document.querySelectorAll(".w3-dropdown-click.w3-show").forEach(closeDropdown);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        document.querySelectorAll(".w3-dropdown-click.w3-show").forEach(function (dropdown) {
+          var trigger = dropdown.querySelector(":scope > button, :scope > a");
+          closeDropdown(dropdown);
+          if (trigger) trigger.focus();
+        });
+      });
+    }
+
+    var dropdowns = root.querySelectorAll
+      ? Array.prototype.slice.call(root.querySelectorAll(".w3-dropdown-click"))
+      : [];
+    if (root.matches && root.matches(".w3-dropdown-click")) dropdowns.unshift(root);
+
+    dropdowns.forEach(function (dropdown) {
+      if (dropdown.dataset.dropdownReady) return;
+      dropdown.dataset.dropdownReady = "true";
+
+      var trigger = dropdown.querySelector(":scope > button, :scope > a");
+      if (!trigger) return;
+      trigger.setAttribute("aria-haspopup", "true");
+      trigger.setAttribute("aria-expanded", "false");
+
+      trigger.addEventListener("click", function (event) {
+        event.preventDefault();
+        var willOpen = !dropdown.classList.contains("w3-show");
+        document.querySelectorAll(".w3-dropdown-click.w3-show").forEach(function (openDropdown) {
+          if (openDropdown !== dropdown) closeDropdown(openDropdown);
+        });
+        dropdown.classList.toggle("w3-show", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+  }
+
   function prepareNode(node) {
     if (!node || node.nodeType !== 1) return;
+    initDropdowns(node);
 
     var revealTargets = [];
     if (node.matches && node.matches("section, .page-shell, .service-item, .gallery-card, .testimonial-card, .blog-card, .faq-item, #whySection .card")) {
@@ -445,10 +643,6 @@ if (form.classList.contains("newsletter-form")) {
   function prepareDocument() { prepareNode(document.body); }
 
   document.addEventListener("DOMContentLoaded", function () {
-    loadReferenceStyles();
-    addServiceBar();
-    addBrandLockup();
-    addServicesMenu();
     prepareDocument();
 
     if ("MutationObserver" in window) {

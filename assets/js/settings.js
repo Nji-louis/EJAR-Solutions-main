@@ -49,6 +49,12 @@ async function loadSettings() {
         document.getElementById("youtube").value =
             settings.youtube || "";
 
+        document.getElementById("tiktok").value =
+            settings.tiktok || "";
+
+        document.getElementById("whatsapp").value =
+            settings.whatsapp || "";
+
         if (settings.logo) {
 
             document.getElementById("logoPreview").innerHTML = `
@@ -83,6 +89,7 @@ async function saveSettings(e) {
     try {
 
         let logoPath = "";
+        const currentSettings = await Api.get("/settings");
 
         const logoFile =
             document.getElementById("logo").files[0];
@@ -105,11 +112,7 @@ async function saveSettings(e) {
             logoPath = uploadResult.imageUrl;
 
         } else {
-
-            const current =
-                await Api.get("/settings");
-
-            logoPath = current.logo;
+            logoPath = currentSettings.logo;
 
         }
 
@@ -142,6 +145,12 @@ async function saveSettings(e) {
             youtube:
                 document.getElementById("youtube").value,
 
+            tiktok:
+                document.getElementById("tiktok").value,
+
+            whatsapp:
+                document.getElementById("whatsapp").value,
+
             logo: logoPath
 
         };
@@ -159,7 +168,7 @@ async function saveSettings(e) {
 
         console.error(error);
 
-        alert("Unable to save settings.");
+        alert(error.message || "Unable to save settings.");
 
     }
 
